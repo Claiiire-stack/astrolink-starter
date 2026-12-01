@@ -12,7 +12,10 @@ from app.models import db, bcrypt, User
 def create_app():
     app = Flask(__name__)
 
-    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-key-change-me")
+    secret = os.environ.get("SECRET_KEY", "")
+    if secret in ("", "dev-key-change-me", "change-this-to-something-random"):
+        raise RuntimeError("SECRET_KEY is not set to a real random value. Put one in .env")
+    app.config["SECRET_KEY"] = secret
     app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
         "DATABASE_URL", "sqlite:///astrolink.db"
     )
