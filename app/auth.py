@@ -12,6 +12,8 @@ Notice what this does NOT do (these are things teams build):
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_user, logout_user, login_required, current_user
 from app.models import db, User
+from app.permissions import role_required
+from flask_login import login_required
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -55,6 +57,8 @@ def login():
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
+@login_required
+@role_required("admin")
 def register():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
