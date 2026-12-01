@@ -16,6 +16,7 @@
 		<div class="nav-links">
    		<a href="/stations">Stations</a>
     		<a href="/satellites">Satellites</a>
+{% if current_user.is_authenticated and current_user.role in ['senior_operator', 'admin'] %}<a href="/approvals">Approvals</a>{% endif %}
         </div>
         <div class="nav-right">
             <span class="nav-user">{{ current_user.display_name or current_user.username }}</span>

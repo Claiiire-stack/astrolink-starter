@@ -44,6 +44,8 @@ def create_app():
     app.register_blueprint(stations_bp)
     from app.commands import commands_bp
     app.register_blueprint(commands_bp)
+    from app.approvals import approvals_bp
+    app.register_blueprint(approvals_bp)
 
     with app.app_context():
         db.create_all()

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><h1>Pending approvals</h1></div>
+<section class="panel">
+  {% if rows %}
+  <table>
+    <tr><th>Requested</th><th>Satellite</th><th>Command</th><th>Value</th><th>Risk</th><th>Requested by</th><th>Decision</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.log.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td>{{ r.satellite.name }}</td>
+      <td>{{ r.command.label }}</td>
+      <td>{{ r.log.parameter }}</td>
+      <td>{{ r.command.risk }}</td>
+      <td>{{ r.requester.full_name if r.requester.full_name else r.requester.username }}</td>
+      <td>
+        {% if r.own_request %}
+          You requested this. Someone else must decide.
+        {% elif not r.can_decide %}
+          Your role cannot decide this one.
+        {% else %}
+        <form method="post" action="{{ url_for('approvals.decide', log_id=r.log.id) }}">
+          {% if r.command.risk == "critical" %}
+          <input type="text" name="typed_name" placeholder="Type {{ r.satellite.name }}">
+          {% endif %}
+          <button type="submit" name="decision" value="approve">Approve</button>
+          <button type="submit" name="decision" value="reject">Reject</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No commands are waiting for approval.</p>
+  {% endif %}
+</section>
+{% endblock %}

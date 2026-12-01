@@ -102,6 +102,7 @@ class CommandLog(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     satellite_id = db.Column(db.Integer, db.ForeignKey("satellites.id"))
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
+    approved_by_id = db.Column(db.Integer, nullable=True)  # who approved or rejected it
     timestamp = db.Column(db.DateTime, default=utcnow)
     command_type = db.Column(db.String(50), nullable=False)
     parameter = db.Column(db.String(100))
