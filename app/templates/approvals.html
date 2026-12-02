@@ -22,6 +22,7 @@
         <form method="post" action="{{ url_for('approvals.decide', log_id=r.log.id) }}">
           {% if r.command.risk == "critical" %}
           <input type="text" name="typed_name" placeholder="Type {{ r.satellite.name }}">
+		<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           {% endif %}
           <button type="submit" name="decision" value="approve">Approve</button>
           <button type="submit" name="decision" value="reject">Reject</button>

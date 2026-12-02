@@ -16,6 +16,11 @@ def create_app():
     if secret in ("", "dev-key-change-me", "change-this-to-something-random"):
         raise RuntimeError("SECRET_KEY is not set to a real random value. Put one in .env")
     app.config["SECRET_KEY"] = secret
+    from flask_wtf.csrf import CSRFProtect
+    CSRFProtect(app)
+
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
         "DATABASE_URL", "sqlite:///astrolink.db"
     )
